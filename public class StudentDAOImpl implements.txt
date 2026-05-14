@@ -1,0 +1,49 @@
+public class StudentDAOImpl implements StudentDAO{ 
+    @Autowired
+     private DataSource dataSource;
+      @Ovveride 
+      void addStudent(Student student) { 
+        String sql = "INSERT INTO students (name , email ,age) VALUES (?,?,?)";
+         try(Connection conn = datasource.getConnection(); PreparedStatement ps = conn.prepareStatement(sql) ){
+             ps.setString(1, student.getName()); 
+             ps.setString(2,student.getEmail());
+              ps.setInt(3,student.getAge());
+               ps.executeUpdate();
+                }
+                catch(SQLException e) {
+                     e.printStackTrace();
+                      } 
+                      }
+                       List getAllStudents();
+                        Student getStudentById(int id); 
+                        void updateStudent(Student student); 
+                        void deleteStudent(int id);
+                         }
+public interface StudentDAO { void addStudent(Student student); List getAllStudents(); Student getStudentById(int id); void updateStudent(Student student); void deleteStudent(int id); }
+
+public class Student {
+     private int id; 
+private String name;
+ private String email;
+  private int age; // Getters and Setters 
+}
+List getAllStudents(){ 
+    List list = new ArrayList<>(); 
+    String sql = "SELECT * FROM students"; 
+    try(Connection conn = datasource.getConnection(); PreparedStatement ps = conn.prepareStatement(sql) ){ 
+        ResultSet rs = ps.executeQuery(); 
+        while(rs.next()) { 
+            Student s = new Student();
+             s.setId(rs.getInt("Id"));
+              s.setName(rs.getString("name"));
+               list.add(s); 
+               }
+                }
+                catch(SQLException e) { 
+                    
+                    e.printStackTrace();
+                     }
+                      return list; 
+                      }
+
+
